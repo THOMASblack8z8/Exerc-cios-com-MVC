@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos - MVC JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cadastro de Produtos</h1>
+        </header>
+
+        <!-- Formulário de Cadastro -->
+        <section class="form-section">
+            <h2>Novo Produto</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="nome">Nome do Produto:</label>
+                    <input type="text" id="nome" name="nome" required maxlength="100">
+                    <span class="error" id="nomeError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="preco">Preço (R$):</label>
+                    <input type="number" id="preco" name="preco" step="0.01" min="0.01" required>
+                    <span class="error" id="precoError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria">Categoria:</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Selecione...</option>
+                        <option value="Eletrônicos">Eletrônicos</option>
+                        <option value="Roupas">Roupas</option>
+                        <option value="Livros">Livros</option>
+                        <option value="Casa">Casa e Decoração</option>
+                        <option value="Esportes">Esportes</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                    <span class="error" id="categoriaError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="estoque">Quantidade em Estoque:</label>
+                    <input type="number" id="estoque" name="estoque" min="0" required>
+                    <span class="error" id="estoqueError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição:</label>
+                    <textarea id="descricao" name="descricao" rows="3" maxlength="500"></textarea>
+                    <div class="char-count"><span id="descricaoCount">0</span>/500 caracteres</div>
+                </div>
+
+                <button type="submit" class="btn-primary">Cadastrar Produto</button>
+            </form>
+        </section>
+
+        <!-- Mensagens do Sistema -->
+        <div id="systemMessages"></div>
+
+        <!-- Lista de Produtos -->
+        <section class="products-section">
+            <div class="section-header">
+                <h2>Produtos Cadastrados</h2>
+                <div class="stats">
+                    <span id="totalProducts">0</span> produtos cadastrados
+                    <span id="totalValue" class="total-value">Valor total: R$ 0,00</span>
+                </div>
+            </div>
+
+            <div id="loadingMessage" class="loading">Carregando produtos...</div>
+            <div id="productsList" class="products-grid"></div>
+            <div id="emptyMessage" class="empty-state" style="display: none;">
+                <p>Nenhum produto cadastrado ainda.</p>
+                <p>Use o formulário acima para adicionar o primeiro produto!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
